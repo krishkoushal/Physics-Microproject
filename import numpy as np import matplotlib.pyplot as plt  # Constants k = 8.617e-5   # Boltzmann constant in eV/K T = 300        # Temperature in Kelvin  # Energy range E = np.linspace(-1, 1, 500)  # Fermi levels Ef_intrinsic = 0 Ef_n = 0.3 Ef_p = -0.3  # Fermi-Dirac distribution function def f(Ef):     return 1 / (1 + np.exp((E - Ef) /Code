@@ -1,0 +1,38 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Constants
+k = 8.617e-5   # Boltzmann constant in eV/K
+T = 300        # Temperature in Kelvin
+
+# Energy range
+E = np.linspace(-1, 1, 500)
+
+# Fermi levels
+Ef_intrinsic = 0
+Ef_n = 0.3
+Ef_p = -0.3
+
+# Fermi-Dirac distribution function
+def f(Ef):
+    return 1 / (1 + np.exp((E - Ef) / (k * T)))
+
+# Plotting
+plt.plot(E, f(Ef_intrinsic), label='Intrinsic')
+plt.plot(E, f(Ef_n), label='n-type')
+plt.plot(E, f(Ef_p), label='p-type')
+
+# Labels and title
+plt.xlabel('Energy (E) [eV]')
+plt.ylabel('Fermi-Dirac Distribution f(E)')
+plt.title('Fermi-Dirac Distribution for Intrinsic, n-type, and p-type Semiconductors')
+
+# Styling
+plt.grid(True)
+plt.legend()
+
+# Save graph to file instead of showing it
+plt.savefig("fermi_distribution.png")
+print("Graph saved as fermi_distribution.png")
+
+
